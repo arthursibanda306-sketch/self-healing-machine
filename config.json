@@ -1,0 +1,81 @@
+{
+  "monitoring_interval": 60,
+  "log_file": "self_healing.log",
+  "mode": "simulation",
+  "cpu_threshold": 80,
+  "auto_execute": true,
+  "thresholds": {
+    "cpu_percent": 95,
+    "memory_percent": 90,
+    "disk_percent": 95
+  },
+  "corrections": {
+    "high_cpu": {
+      "action": "restart_service",
+      "service": "nginx"
+    },
+    "high_memory": {
+      "action": "kill_process",
+      "threshold": 90
+    },
+    "high_disk": {
+      "action": "cleanup_logs",
+      "path": "/var/log",
+      "days": 7
+    }
+  },
+  "prediction_model": "isolation_forest",
+  "alerting": {
+    "enabled": true,
+    "smtp_server": "smtp.example.com",
+    "smtp_port": 587,
+    "sender_email": "alerts@server.com",
+    "receiver_email": "admin@server.com",
+    "password": "your_password"
+  },
+  "kilo_integration": {
+    "enabled": true,
+    "api_endpoint": "http://localhost:8080"
+  },
+  "health_checks": {
+    "services": ["nginx", "postgresql", "redis"],
+    "check_interval": 300
+  },
+  "policy": {
+    "maintenance_mode": false,
+    "max_corrections_per_hour": 10,
+    "max_restarts_per_hour": 3,
+    "correction_cooldowns": {
+      "restart_service": 300,
+      "kill_process": 60,
+      "cleanup_logs": 3600,
+      "scale_resources": 600,
+      "rollback_config": 900
+    },
+    "allow_kill_process": true,
+    "allow_restart_service": true,
+    "allow_config_change": true,
+    "auto_approve_safe_actions": true,
+    "safe_actions": ["cleanup_logs", "monitor", "alert", "health_check"]
+  },
+  "learning": {
+    "enabled": true,
+    "min_samples_for_update": 10,
+    "improvement_threshold": 0.1,
+    "retrain_interval_hours": 24
+  },
+  "context": {
+    "metrics_history_size": 100,
+    "log_entries_limit": 50,
+    "process_info_limit": 10
+  },
+  "notifications": {
+    "enabled": true,
+    "channels": {
+      "email": false,
+      "slack": false,
+      "webhook": false
+    }
+  }
+}
+

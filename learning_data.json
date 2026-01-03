@@ -1,0 +1,3699 @@
+{
+  "export_timestamp": "2026-01-03T15:19:10.905909",
+  "metrics": {
+    "total_incidents": 64,
+    "successful_resolutions": 0,
+    "failed_resolutions": 64,
+    "false_positives": 0,
+    "model_updates": 1,
+    "last_total": 10
+  },
+  "patterns": {
+    "predicted_anomaly": {
+      "root_causes": {
+        "memory_leak": 64
+      },
+      "effective_actions": {
+        "alert": 18,
+        "monitor": 18
+      },
+      "occurrences": 64
+    }
+  },
+  "model_weights": {
+    "predicted_anomaly": {
+      "action_weights": {
+        "alert": 0.5,
+        "monitor": 0.5
+      },
+      "root_causes": {
+        "memory_leak": 11
+      },
+      "updated": "2026-01-03T13:49:13.136270"
+    }
+  },
+  "recent_incidents": [
+    {
+      "id": 1,
+      "timestamp": "2026-01-03T13:38:46.551877",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 12.7,
+          "memory_percent": 80.6,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 12.7,
+            "threshold": 95,
+            "deviation_percent": -86.63157894736841,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.6,
+            "threshold": 90,
+            "deviation_percent": -10.44444444444445,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "restart_service",
+          "monitor",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-01-03T13:39:54.013788",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.4,
+          "memory_percent": 82.8,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.4,
+            "threshold": 95,
+            "deviation_percent": -82.73684210526315,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.8,
+            "threshold": 90,
+            "deviation_percent": -8.000000000000004,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-01-03T13:40:54.024568",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 10.1,
+          "memory_percent": 81.9,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 10.1,
+            "threshold": 95,
+            "deviation_percent": -89.36842105263159,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.9,
+            "threshold": 90,
+            "deviation_percent": -8.999999999999995,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 4,
+      "timestamp": "2026-01-03T13:41:54.182008",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 21.4,
+          "memory_percent": 79.9,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 21.4,
+            "threshold": 95,
+            "deviation_percent": -77.4736842105263,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.9,
+            "threshold": 90,
+            "deviation_percent": -11.222222222222216,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "cleanup_logs",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-01-03T13:42:03.693424",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 18.2,
+          "memory_percent": 79.5,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 18.2,
+            "threshold": 95,
+            "deviation_percent": -80.84210526315789,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.5,
+            "threshold": 90,
+            "deviation_percent": -11.666666666666666,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-01-03T13:43:03.502552",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.6,
+          "memory_percent": 80.6,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.6,
+            "threshold": 95,
+            "deviation_percent": -82.5263157894737,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.6,
+            "threshold": 90,
+            "deviation_percent": -10.44444444444445,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 7,
+      "timestamp": "2026-01-03T13:44:03.462236",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 15.8,
+          "memory_percent": 78.8,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 15.8,
+            "threshold": 95,
+            "deviation_percent": -83.36842105263158,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 78.8,
+            "threshold": 90,
+            "deviation_percent": -12.444444444444448,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-01-03T13:47:03.521070",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 15.1,
+          "memory_percent": 79.1,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 15.1,
+            "threshold": 95,
+            "deviation_percent": -84.10526315789474,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.1,
+            "threshold": 90,
+            "deviation_percent": -12.111111111111118,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-01-03T13:48:03.676387",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 13.9,
+          "memory_percent": 78.6,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 13.9,
+            "threshold": 95,
+            "deviation_percent": -85.36842105263158,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 78.6,
+            "threshold": 90,
+            "deviation_percent": -12.666666666666673,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-01-03T13:49:03.856740",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 22.2,
+          "memory_percent": 79.5,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 22.2,
+            "threshold": 95,
+            "deviation_percent": -76.63157894736841,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.5,
+            "threshold": 90,
+            "deviation_percent": -11.666666666666666,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 11,
+      "timestamp": "2026-01-03T13:49:13.131535",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.6,
+          "memory_percent": 79.2,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.6,
+            "threshold": 95,
+            "deviation_percent": -82.5263157894737,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.2,
+            "threshold": 90,
+            "deviation_percent": -11.999999999999996,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 12,
+      "timestamp": "2026-01-03T13:51:13.147064",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 14.5,
+          "memory_percent": 78.4,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 14.5,
+            "threshold": 95,
+            "deviation_percent": -84.73684210526315,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 78.4,
+            "threshold": 90,
+            "deviation_percent": -12.888888888888882,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 13,
+      "timestamp": "2026-01-03T13:53:13.186389",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.6,
+          "memory_percent": 80.0,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.6,
+            "threshold": 95,
+            "deviation_percent": -93.05263157894737,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.0,
+            "threshold": 90,
+            "deviation_percent": -11.11111111111111,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 14,
+      "timestamp": "2026-01-03T13:54:13.249097",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 12.5,
+          "memory_percent": 80.5,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 12.5,
+            "threshold": 95,
+            "deviation_percent": -86.8421052631579,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.5,
+            "threshold": 90,
+            "deviation_percent": -10.555555555555555,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 15,
+      "timestamp": "2026-01-03T13:55:13.219881",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 19.4,
+          "memory_percent": 81.9,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 19.4,
+            "threshold": 95,
+            "deviation_percent": -79.57894736842105,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.9,
+            "threshold": 90,
+            "deviation_percent": -8.999999999999995,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 16,
+      "timestamp": "2026-01-03T13:56:13.169498",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 8.1,
+          "memory_percent": 82.5,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 8.1,
+            "threshold": 95,
+            "deviation_percent": -91.47368421052632,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.5,
+            "threshold": 90,
+            "deviation_percent": -8.333333333333332,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 17,
+      "timestamp": "2026-01-03T13:57:13.223312",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 18.9,
+          "memory_percent": 82.4,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 18.9,
+            "threshold": 95,
+            "deviation_percent": -80.10526315789474,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.4,
+            "threshold": 90,
+            "deviation_percent": -8.444444444444438,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 18,
+      "timestamp": "2026-01-03T13:58:13.317121",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 8.2,
+          "memory_percent": 84.1,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 8.2,
+            "threshold": 95,
+            "deviation_percent": -91.36842105263158,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 84.1,
+            "threshold": 90,
+            "deviation_percent": -6.555555555555562,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 19,
+      "timestamp": "2026-01-03T13:59:13.301151",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 19.8,
+          "memory_percent": 82.7,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 19.8,
+            "threshold": 95,
+            "deviation_percent": -79.15789473684211,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.7,
+            "threshold": 90,
+            "deviation_percent": -8.111111111111107,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.6666666666666666,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 20,
+      "timestamp": "2026-01-03T13:59:22.537554",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 13.6,
+          "memory_percent": 82.7,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 13.6,
+            "threshold": 95,
+            "deviation_percent": -85.6842105263158,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.7,
+            "threshold": 90,
+            "deviation_percent": -8.111111111111107,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 21,
+      "timestamp": "2026-01-03T14:00:22.770362",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.1,
+          "memory_percent": 83.4,
+          "disk_percent": 24.8,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.1,
+            "threshold": 95,
+            "deviation_percent": -93.57894736842105,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 83.4,
+            "threshold": 90,
+            "deviation_percent": -7.333333333333327,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.8,
+            "threshold": 95,
+            "deviation_percent": -73.89473684210527,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 22,
+      "timestamp": "2026-01-03T14:01:22.564760",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.0,
+          "memory_percent": 81.7,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.0,
+            "threshold": 95,
+            "deviation_percent": -93.6842105263158,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.7,
+            "threshold": 90,
+            "deviation_percent": -9.22222222222222,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 23,
+      "timestamp": "2026-01-03T14:02:22.553221",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 8.5,
+          "memory_percent": 82.4,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 8.5,
+            "threshold": 95,
+            "deviation_percent": -91.05263157894737,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.4,
+            "threshold": 90,
+            "deviation_percent": -8.444444444444438,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.6666666666666666,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 24,
+      "timestamp": "2026-01-03T14:02:31.871162",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.4,
+          "memory_percent": 82.5,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.4,
+            "threshold": 95,
+            "deviation_percent": -93.26315789473684,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.5,
+            "threshold": 90,
+            "deviation_percent": -8.333333333333332,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 25,
+      "timestamp": "2026-01-03T14:04:32.102668",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.4,
+          "memory_percent": 82.7,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.4,
+            "threshold": 95,
+            "deviation_percent": -82.73684210526315,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.7,
+            "threshold": 90,
+            "deviation_percent": -8.111111111111107,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.6666666666666666,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 26,
+      "timestamp": "2026-01-03T14:04:41.371164",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 15.6,
+          "memory_percent": 82.7,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 15.6,
+            "threshold": 95,
+            "deviation_percent": -83.57894736842107,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.7,
+            "threshold": 90,
+            "deviation_percent": -8.111111111111107,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 27,
+      "timestamp": "2026-01-03T14:05:41.634012",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 20.2,
+          "memory_percent": 83.7,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 20.2,
+            "threshold": 95,
+            "deviation_percent": -78.73684210526315,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 83.7,
+            "threshold": 90,
+            "deviation_percent": -6.9999999999999964,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.6666666666666666,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 28,
+      "timestamp": "2026-01-03T14:05:50.849498",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 15.3,
+          "memory_percent": 83.5,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 15.3,
+            "threshold": 95,
+            "deviation_percent": -83.89473684210526,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 83.5,
+            "threshold": 90,
+            "deviation_percent": -7.222222222222221,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 29,
+      "timestamp": "2026-01-03T14:06:50.927323",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.3,
+          "memory_percent": 83.8,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.3,
+            "threshold": 95,
+            "deviation_percent": -82.84210526315789,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 83.8,
+            "threshold": 90,
+            "deviation_percent": -6.888888888888892,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 30,
+      "timestamp": "2026-01-03T14:07:50.932906",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 17.9,
+          "memory_percent": 84.1,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 17.9,
+            "threshold": 95,
+            "deviation_percent": -81.1578947368421,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 84.1,
+            "threshold": 90,
+            "deviation_percent": -6.555555555555562,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 31,
+      "timestamp": "2026-01-03T14:08:50.906016",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.0,
+          "memory_percent": 84.0,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.0,
+            "threshold": 95,
+            "deviation_percent": -83.15789473684211,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 84.0,
+            "threshold": 90,
+            "deviation_percent": -6.666666666666667,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 32,
+      "timestamp": "2026-01-03T14:09:50.907474",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 11.9,
+          "memory_percent": 83.0,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 11.9,
+            "threshold": 95,
+            "deviation_percent": -87.47368421052632,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 83.0,
+            "threshold": 90,
+            "deviation_percent": -7.777777777777778,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 33,
+      "timestamp": "2026-01-03T14:10:50.920847",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.1,
+          "memory_percent": 82.8,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.1,
+            "threshold": 95,
+            "deviation_percent": -93.57894736842105,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.8,
+            "threshold": 90,
+            "deviation_percent": -8.000000000000004,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 34,
+      "timestamp": "2026-01-03T14:11:50.890248",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 5.7,
+          "memory_percent": 82.7,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 5.7,
+            "threshold": 95,
+            "deviation_percent": -94.0,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.7,
+            "threshold": 90,
+            "deviation_percent": -8.111111111111107,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 35,
+      "timestamp": "2026-01-03T14:12:50.960858",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.1,
+          "memory_percent": 82.6,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.1,
+            "threshold": 95,
+            "deviation_percent": -93.57894736842105,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.6,
+            "threshold": 90,
+            "deviation_percent": -8.222222222222229,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 36,
+      "timestamp": "2026-01-03T14:13:51.106194",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 5.1,
+          "memory_percent": 82.5,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 5.1,
+            "threshold": 95,
+            "deviation_percent": -94.63157894736842,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.5,
+            "threshold": 90,
+            "deviation_percent": -8.333333333333332,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 37,
+      "timestamp": "2026-01-03T14:14:50.943304",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.8,
+          "memory_percent": 81.9,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.8,
+            "threshold": 95,
+            "deviation_percent": -91.78947368421053,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.9,
+            "threshold": 90,
+            "deviation_percent": -8.999999999999995,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.6666666666666666,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 38,
+      "timestamp": "2026-01-03T14:16:00.246443",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 15.2,
+          "memory_percent": 81.3,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 15.2,
+            "threshold": 95,
+            "deviation_percent": -84.0,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.3,
+            "threshold": 90,
+            "deviation_percent": -9.66666666666667,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 39,
+      "timestamp": "2026-01-03T14:17:00.213677",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 20.7,
+          "memory_percent": 82.8,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 20.7,
+            "threshold": 95,
+            "deviation_percent": -78.21052631578948,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.8,
+            "threshold": 90,
+            "deviation_percent": -8.000000000000004,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 40,
+      "timestamp": "2026-01-03T14:19:00.314940",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.9,
+          "memory_percent": 81.4,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.9,
+            "threshold": 95,
+            "deviation_percent": -92.73684210526315,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.4,
+            "threshold": 90,
+            "deviation_percent": -9.555555555555548,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 41,
+      "timestamp": "2026-01-03T14:23:00.383945",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.8,
+          "memory_percent": 81.7,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.8,
+            "threshold": 95,
+            "deviation_percent": -91.78947368421053,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.7,
+            "threshold": 90,
+            "deviation_percent": -9.22222222222222,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 42,
+      "timestamp": "2026-01-03T14:24:00.259533",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 6.0,
+          "memory_percent": 81.2,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 6.0,
+            "threshold": 95,
+            "deviation_percent": -93.6842105263158,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.2,
+            "threshold": 90,
+            "deviation_percent": -9.777777777777775,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 43,
+      "timestamp": "2026-01-03T14:27:00.330845",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.2,
+          "memory_percent": 80.6,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.2,
+            "threshold": 95,
+            "deviation_percent": -92.42105263157895,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.6,
+            "threshold": 90,
+            "deviation_percent": -10.44444444444445,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 44,
+      "timestamp": "2026-01-03T14:28:00.390171",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.5,
+          "memory_percent": 79.6,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.5,
+            "threshold": 95,
+            "deviation_percent": -92.10526315789474,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.6,
+            "threshold": 90,
+            "deviation_percent": -11.555555555555562,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 45,
+      "timestamp": "2026-01-03T14:29:00.408831",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 8.7,
+          "memory_percent": 79.2,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 8.7,
+            "threshold": 95,
+            "deviation_percent": -90.84210526315789,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.2,
+            "threshold": 90,
+            "deviation_percent": -11.999999999999996,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 46,
+      "timestamp": "2026-01-03T14:31:00.463891",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.8,
+          "memory_percent": 79.7,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.8,
+            "threshold": 95,
+            "deviation_percent": -91.78947368421053,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.7,
+            "threshold": 90,
+            "deviation_percent": -11.444444444444441,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 47,
+      "timestamp": "2026-01-03T14:32:00.362146",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 14.1,
+          "memory_percent": 79.4,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 14.1,
+            "threshold": 95,
+            "deviation_percent": -85.15789473684211,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 79.4,
+            "threshold": 90,
+            "deviation_percent": -11.777777777777771,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 48,
+      "timestamp": "2026-01-03T14:32:09.636301",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 15.8,
+          "memory_percent": 81.2,
+          "disk_percent": 25.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 15.8,
+            "threshold": 95,
+            "deviation_percent": -83.36842105263158,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.2,
+            "threshold": 90,
+            "deviation_percent": -9.777777777777775,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.3,
+            "threshold": 95,
+            "deviation_percent": -73.36842105263159,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 49,
+      "timestamp": "2026-01-03T14:33:09.753580",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 18.7,
+          "memory_percent": 76.1,
+          "disk_percent": 25.9,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 18.7,
+            "threshold": 95,
+            "deviation_percent": -80.3157894736842,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 76.1,
+            "threshold": 90,
+            "deviation_percent": -15.44444444444445,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.9,
+            "threshold": 95,
+            "deviation_percent": -72.73684210526315,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "normal",
+            "source": "ml",
+            "score": 0.5,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "monitor"
+        ],
+        "severity": "low"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 50,
+      "timestamp": "2026-01-03T14:48:19.298616",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 21.7,
+          "memory_percent": 81.0,
+          "disk_percent": 25.9,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 21.7,
+            "threshold": 95,
+            "deviation_percent": -77.15789473684211,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.0,
+            "threshold": 90,
+            "deviation_percent": -10.0,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.9,
+            "threshold": 95,
+            "deviation_percent": -72.73684210526315,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 51,
+      "timestamp": "2026-01-03T14:51:19.235370",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 18.9,
+          "memory_percent": 78.3,
+          "disk_percent": 25.9,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 18.9,
+            "threshold": 95,
+            "deviation_percent": -80.10526315789474,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 78.3,
+            "threshold": 90,
+            "deviation_percent": -13.000000000000004,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.9,
+            "threshold": 95,
+            "deviation_percent": -72.73684210526315,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "ml",
+            "score": 0.9,
+            "severity": "medium",
+            "recovery_time": "unknown"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "low"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 52,
+      "timestamp": "2026-01-03T14:52:19.203654",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 5.2,
+          "memory_percent": 81.5,
+          "disk_percent": 25.2,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 5.2,
+            "threshold": 95,
+            "deviation_percent": -94.52631578947368,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.5,
+            "threshold": 90,
+            "deviation_percent": -9.444444444444445,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.2,
+            "threshold": 95,
+            "deviation_percent": -73.47368421052632,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 53,
+      "timestamp": "2026-01-03T14:53:19.251607",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.2,
+          "memory_percent": 82.1,
+          "disk_percent": 25.2,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.2,
+            "threshold": 95,
+            "deviation_percent": -92.42105263157895,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.1,
+            "threshold": 90,
+            "deviation_percent": -8.777777777777784,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.2,
+            "threshold": 95,
+            "deviation_percent": -73.47368421052632,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 54,
+      "timestamp": "2026-01-03T14:59:03.535488",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.6,
+          "memory_percent": 81.1,
+          "disk_percent": 25.2,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.6,
+            "threshold": 95,
+            "deviation_percent": -92.0,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.1,
+            "threshold": 90,
+            "deviation_percent": -9.888888888888896,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.2,
+            "threshold": 95,
+            "deviation_percent": -73.47368421052632,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 55,
+      "timestamp": "2026-01-03T15:00:03.534434",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 7.2,
+          "memory_percent": 81.5,
+          "disk_percent": 25.2,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 7.2,
+            "threshold": 95,
+            "deviation_percent": -92.42105263157895,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.5,
+            "threshold": 90,
+            "deviation_percent": -9.444444444444445,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.2,
+            "threshold": 95,
+            "deviation_percent": -73.47368421052632,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 56,
+      "timestamp": "2026-01-03T15:01:03.711135",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 9.6,
+          "memory_percent": 83.2,
+          "disk_percent": 25.2,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 9.6,
+            "threshold": 95,
+            "deviation_percent": -89.89473684210527,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 83.2,
+            "threshold": 90,
+            "deviation_percent": -7.555555555555553,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.2,
+            "threshold": 95,
+            "deviation_percent": -73.47368421052632,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.6666666666666666,
+            "severity": "high",
+            "recovery_time": "medium"
+          },
+          {
+            "cause": "disk_full",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "critical",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_disk",
+          "monitor",
+          "restart_service",
+          "investigate_processes",
+          "cleanup_logs",
+          "scale_memory",
+          "archive_data"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "cleanup_logs",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 57,
+      "timestamp": "2026-01-03T15:01:18.887804",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 20.3,
+          "memory_percent": 83.6,
+          "disk_percent": 25.2,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 20.3,
+            "threshold": 95,
+            "deviation_percent": -78.63157894736842,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 83.6,
+            "threshold": 90,
+            "deviation_percent": -7.111111111111118,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 25.2,
+            "threshold": 95,
+            "deviation_percent": -73.47368421052632,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 58,
+      "timestamp": "2026-01-03T15:07:14.016352",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.1,
+          "memory_percent": 80.6,
+          "disk_percent": 24.9,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.1,
+            "threshold": 95,
+            "deviation_percent": -83.05263157894738,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.6,
+            "threshold": 90,
+            "deviation_percent": -10.44444444444445,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.9,
+            "threshold": 95,
+            "deviation_percent": -73.78947368421052,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 59,
+      "timestamp": "2026-01-03T15:08:14.034771",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 17.6,
+          "memory_percent": 82.4,
+          "disk_percent": 24.7,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 17.6,
+            "threshold": 95,
+            "deviation_percent": -81.47368421052632,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.4,
+            "threshold": 90,
+            "deviation_percent": -8.444444444444438,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.7,
+            "threshold": 95,
+            "deviation_percent": -74.0,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [
+        "alert",
+        "monitor"
+      ],
+      "outcome": "failed"
+    },
+    {
+      "id": 60,
+      "timestamp": "2026-01-03T15:09:13.056771",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 19.7,
+          "memory_percent": 80.9,
+          "disk_percent": 24.6,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 19.7,
+            "threshold": 95,
+            "deviation_percent": -79.26315789473684,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.9,
+            "threshold": 90,
+            "deviation_percent": -10.111111111111105,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.6,
+            "threshold": 95,
+            "deviation_percent": -74.10526315789474,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 61,
+      "timestamp": "2026-01-03T15:10:13.114411",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 18.7,
+          "memory_percent": 80.3,
+          "disk_percent": 24.5,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 18.7,
+            "threshold": 95,
+            "deviation_percent": -80.3157894736842,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.3,
+            "threshold": 90,
+            "deviation_percent": -10.77777777777778,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.5,
+            "threshold": 95,
+            "deviation_percent": -74.21052631578947,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 62,
+      "timestamp": "2026-01-03T15:11:13.206983",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 16.8,
+          "memory_percent": 81.9,
+          "disk_percent": 24.3,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 16.8,
+            "threshold": 95,
+            "deviation_percent": -82.3157894736842,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.9,
+            "threshold": 90,
+            "deviation_percent": -8.999999999999995,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.3,
+            "threshold": 95,
+            "deviation_percent": -74.42105263157896,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 63,
+      "timestamp": "2026-01-03T15:12:13.134631",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 8.4,
+          "memory_percent": 81.2,
+          "disk_percent": 24.2,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 8.4,
+            "threshold": 95,
+            "deviation_percent": -91.15789473684211,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 81.2,
+            "threshold": 90,
+            "deviation_percent": -9.777777777777775,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 24.2,
+            "threshold": 95,
+            "deviation_percent": -74.52631578947368,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 64,
+      "timestamp": "2026-01-03T15:14:13.159263",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 10.2,
+          "memory_percent": 80.5,
+          "disk_percent": 23.9,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 10.2,
+            "threshold": 95,
+            "deviation_percent": -89.26315789473685,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 80.5,
+            "threshold": 90,
+            "deviation_percent": -10.555555555555555,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 23.9,
+            "threshold": 95,
+            "deviation_percent": -74.84210526315789,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    },
+    {
+      "id": 65,
+      "timestamp": "2026-01-03T15:16:13.104232",
+      "type": "predicted_anomaly",
+      "context": {
+        "metrics": {
+          "cpu_percent": 19.6,
+          "memory_percent": 82.2,
+          "disk_percent": 23.8,
+          "network_connections": 0
+        },
+        "deviation": {
+          "cpu_percent": {
+            "current": 19.6,
+            "threshold": 95,
+            "deviation_percent": -79.36842105263159,
+            "exceeded": false
+          },
+          "memory_percent": {
+            "current": 82.2,
+            "threshold": 90,
+            "deviation_percent": -8.666666666666664,
+            "exceeded": false
+          },
+          "disk_percent": {
+            "current": 23.8,
+            "threshold": 95,
+            "deviation_percent": -74.94736842105263,
+            "exceeded": false
+          }
+        },
+        "error_patterns": []
+      },
+      "analysis": {
+        "root_causes": [
+          {
+            "cause": "memory_leak",
+            "source": "pattern",
+            "score": 0.3333333333333333,
+            "severity": "high",
+            "recovery_time": "medium"
+          }
+        ],
+        "recommended_actions": [
+          "scale_memory",
+          "monitor",
+          "restart_service",
+          "investigate_processes"
+        ],
+        "severity": "high"
+      },
+      "resolution": [],
+      "outcome": "failed"
+    }
+  ]
+}
