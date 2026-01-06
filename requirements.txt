@@ -2,3 +2,6 @@ psutil
 scikit-learn
 requests
 transitions
+rich
+fastapi
+pydantic

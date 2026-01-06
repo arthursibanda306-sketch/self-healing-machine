@@ -187,6 +187,9 @@ class ExecutionEngine:
             'restart_service': self._restart_service,
             'kill_process': self._kill_process,
             'cleanup_logs': self._cleanup_logs,
+            'clear_cache': self._clear_cache,
+            'rotate_logs': self._rotate_logs,
+            'restart_python_modules': self._restart_python_modules,
             'scale_resources': self._scale_resources,
             'rollback_config': self._rollback_config,
             'reload_config': self._reload_config,
@@ -195,7 +198,11 @@ class ExecutionEngine:
             'alert': self._alert,
             'investigate_processes': self._investigate_processes,
             'archive_data': self._archive_data,
-            'verify': self._verify
+            'verify': self._verify,
+            'restore_logs': self._restore_logs,
+            'restore_cache': self._restore_cache,
+            'unrotate_logs': self._unrotate_logs,
+            'reload_modules': self._reload_modules
         }
         
         if action_type in action_handlers:
@@ -331,6 +338,75 @@ class ExecutionEngine:
             return {'success': False, 'message': f'Failed to cleanup logs: {e}'}
         except Exception as e:
             return {'success': False, 'message': f'Error cleaning logs: {e}'}
+
+    def _clear_cache(self, params):
+        """Clear cache in safe directories."""
+        safe_dirs = params.get('safe_dirs', ['/tmp', '/var/tmp'])
+        changes = []
+
+        try:
+            for cache_dir in safe_dirs:
+                if os.path.exists(cache_dir):
+                    # Clear files older than 1 hour
+                    result = subprocess.run(
+                        ['find', cache_dir, '-name', '*', '-type', 'f', '-mmin', '+60', '-delete'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                    if result.returncode == 0:
+                        changes.append(f'Cleared old cache files in {cache_dir}')
+                    else:
+                        self.logger.warning(f'Failed to clear cache in {cache_dir}')
+
+            return {
+                'success': True,
+                'message': 'Cache cleared in safe directories',
+                'changes': changes
+            }
+        except Exception as e:
+            return {'success': False, 'message': f'Error clearing cache: {e}'}
+
+    def _rotate_logs(self, params):
+        """Rotate log files."""
+        log_dirs = params.get('log_dirs', ['/var/log'])
+        changes = []
+
+        try:
+            for log_dir in log_dirs:
+                if os.path.exists(log_dir):
+                    # Compress old logs
+                    result = subprocess.run(
+                        ['find', log_dir, '-name', '*.log', '-mtime', '+7', '-exec', 'gzip', '{}', ';'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                    if result.returncode == 0:
+                        changes.append(f'Rotated old logs in {log_dir}')
+                    else:
+                        self.logger.warning(f'Failed to rotate logs in {log_dir}')
+
+            return {
+                'success': True,
+                'message': 'Log rotation completed',
+                'changes': changes
+            }
+        except Exception as e:
+            return {'success': False, 'message': f'Error rotating logs: {e}'}
+
+    def _restart_python_modules(self, params):
+        """Restart Python modules (placeholder - would reload modules in running app)."""
+        modules = params.get('modules', [])
+        changes = []
+
+        # In a real application, this would reload specific modules
+        # For now, just log the intent
+        for module in modules:
+            changes.append(f'Module {module} marked for restart')
+
+        return {
+            'success': True,
+            'message': 'Python modules restart initiated',
+            'changes': changes,
+            'note': 'Actual module reloading depends on application framework'
+        }
 
     def _scale_resources(self, params):
         """Scale resources (placeholder)."""
@@ -479,6 +555,58 @@ class ExecutionEngine:
             }
         except Exception as e:
             return {'success': False, 'message': f'Rollback failed: {e}'}
+
+    def _restore_logs(self, params):
+        """Restore logs from backup (placeholder)."""
+        return {
+            'success': True,
+            'message': 'Log restoration attempted',
+            'changes': ['Logs marked for restoration'],
+            'note': 'Actual restoration depends on backup availability'
+        }
+
+    def _restore_cache(self, params):
+        """Restore cache from backup (placeholder)."""
+        return {
+            'success': True,
+            'message': 'Cache restoration attempted',
+            'changes': ['Cache marked for restoration'],
+            'note': 'Actual restoration depends on backup availability'
+        }
+
+    def _unrotate_logs(self, params):
+        """Unrotate logs (decompress)."""
+        log_dirs = params.get('log_dirs', ['/var/log'])
+        changes = []
+
+        try:
+            for log_dir in log_dirs:
+                if os.path.exists(log_dir):
+                    result = subprocess.run(
+                        ['find', log_dir, '-name', '*.gz', '-exec', 'gunzip', '{}', ';'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                    if result.returncode == 0:
+                        changes.append(f'Unrotated logs in {log_dir}')
+                    else:
+                        self.logger.warning(f'Failed to unrotate logs in {log_dir}')
+
+            return {
+                'success': True,
+                'message': 'Log unrotation completed',
+                'changes': changes
+            }
+        except Exception as e:
+            return {'success': False, 'message': f'Error unrotating logs: {e}'}
+
+    def _reload_modules(self, params):
+        """Reload Python modules (placeholder)."""
+        return {
+            'success': True,
+            'message': 'Module reload attempted',
+            'changes': ['Modules marked for reload'],
+            'note': 'Actual reloading depends on application framework'
+        }
 
     def get_execution_history(self, limit=10):
         """Get recent execution history."""

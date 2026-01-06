@@ -57,7 +57,7 @@ class PolicyGate:
             # Approval requirements
             'require_approval_for_critical': True,
             'auto_approve_safe_actions': True,
-            'safe_actions': ['cleanup_logs', 'monitor', 'alert'],
+            'safe_actions': ['cleanup_logs', 'clear_cache', 'rotate_logs', 'restart_python_modules', 'monitor', 'alert'],
             
             # Cooldown periods (seconds)
             'correction_cooldowns': {

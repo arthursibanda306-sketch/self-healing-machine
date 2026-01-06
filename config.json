@@ -2,6 +2,8 @@
   "monitoring_interval": 60,
   "log_file": "self_healing.log",
   "mode": "simulation",
+  "execution": "dry_run",
+  "log_level": "INFO",
   "cpu_threshold": 80,
   "auto_execute": true,
   "thresholds": {

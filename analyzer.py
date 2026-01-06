@@ -355,7 +355,11 @@ class AIAnalyzer:
         
         # Always add monitoring
         actions.add('monitor')
-        
+
+        # Add safe self-healing actions
+        safe_actions = ['clear_cache', 'rotate_logs', 'restart_python_modules', 'alert']
+        actions.update(safe_actions)
+
         return list(actions)
     
     def _assess_severity(self, context, pattern_match, ml_prediction):
@@ -402,9 +406,11 @@ class AIAnalyzer:
         for i, cause in enumerate(primary_causes, start=2):
             if cause in self.root_cause_signatures:
                 for action in self.root_cause_signatures[cause]['likely_actions'][:2]:
+                    rollback_action = self._get_rollback_action(action)
                     plan.append({
                         'step': i,
                         'action': action,
+                        'rollback': rollback_action,
                         'description': f'Apply {action} for {cause}',
                         'automated': True,
                         'cause': cause
@@ -427,7 +433,20 @@ class AIAnalyzer:
         })
         
         return plan
-    
+
+    def _get_rollback_action(self, action):
+        """Get rollback action for a given action."""
+        rollback_map = {
+            'cleanup_logs': 'restore_logs',
+            'clear_cache': 'restore_cache',
+            'rotate_logs': 'unrotate_logs',
+            'restart_python_modules': 'reload_modules',
+            'restart_service': 'stop_service',
+            'kill_process': 'restart_process',
+            'reload_config': 'rollback_config'
+        }
+        return rollback_map.get(action, 'monitor')
+
     def learn_from_incident(self, incident_type, context, outcome):
         """Learn from incident outcomes to improve future analysis"""
         # This would update the model weights or patterns

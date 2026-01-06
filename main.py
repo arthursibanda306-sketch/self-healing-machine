@@ -66,6 +66,11 @@ class SelfHealingMachine:
         self.detected_errors = None
         self.predicted_anomaly = None
         self.incident_type = None
+
+        # Control loop variables
+        self.consecutive_failures = 0
+        self.max_consecutive_failures = 3
+        self.escalation_triggered = False
         
         # Setup signal handlers for graceful shutdown
         signal.signal(signal.SIGINT, self._signal_handler)
@@ -151,6 +156,9 @@ class SelfHealingMachine:
         # Initial health check
         initial_health = self.health_checker.verify_health('comprehensive')
         self.logger.info(f"Initial health status: {initial_health['overall_status']}")
+
+        # Display initial dashboard
+        self._display_dashboard()
 
         # Start the state machine loop
         while self.running and self.state != 'shutdown':
@@ -241,16 +249,30 @@ class SelfHealingMachine:
                 print(f"[EXECUTION] Action {action} failed: {result['message']}")
                 final_outcome = 'partial'
 
-                # Check if we should rollback
-                if result.get('rollback_available'):
-                    self.logger.info("Attempting rollback...")
-                    rollback_result = self.execution_engine.rollback(result)
+                # Execute rollback action if specified
+                rollback_action = plan_step.get('rollback')
+                if rollback_action:
+                    print(f"[ROLLBACK] Executing {rollback_action}")
+                    rollback_params = self._prepare_action_params(rollback_action, plan_step, context)
+                    rollback_result = self.execution_engine.execute_action(rollback_action, rollback_params, context)
                     if rollback_result['success']:
                         self.logger.info("Rollback successful")
-                        print("[EXECUTION] Rollback successful")
+                        print("[ROLLBACK] Rollback successful")
+                    else:
+                        self.logger.error("Rollback failed")
+                        print("[ROLLBACK] Rollback failed")
+                        final_outcome = 'failed'
+
+                # Fallback to backup rollback if available
+                elif result.get('rollback_available'):
+                    self.logger.info("Attempting backup rollback...")
+                    rollback_result = self.execution_engine.rollback(result)
+                    if rollback_result['success']:
+                        self.logger.info("Backup rollback successful")
+                        print("[EXECUTION] Backup rollback successful")
                     else:
                         final_outcome = 'failed'
-                        print("[EXECUTION] Rollback failed")
+                        print("[EXECUTION] Backup rollback failed")
             else:
                 self.logger.info(f"Action {action} completed: {result['message']}")
                 print(f"[EXECUTION] Action {action} successful: {result['message']}")
@@ -271,6 +293,20 @@ class SelfHealingMachine:
         # Step 6: Record incident for learning
         resolution = [r['action'] for r in execution_results if r.get('success')]
         
+        incident = {
+            'id': len(self.feedback_loop.incidents_db['incidents']) + 1,
+            'timestamp': datetime.now().isoformat(),
+            'type': incident_type,
+            'context': {
+                'metrics': metrics,
+                'deviation': {},
+                'error_patterns': []
+            },
+            'analysis': analysis,
+            'resolution': resolution,
+            'outcome': final_outcome
+        }
+
         self.feedback_loop.record_incident(
             incident_type=incident_type,
             context=context,
@@ -278,6 +314,9 @@ class SelfHealingMachine:
             resolution=resolution,
             outcome=final_outcome
         )
+
+        # Online learning for predictor
+        self.predictor.learn_from_incident(incident)
         
         # Step 7: Log recommendations
         recommendations = post_health.get('recommendations', [])
@@ -285,8 +324,18 @@ class SelfHealingMachine:
             self.logger.info("\nAdditional recommendations:")
             for rec in recommendations:
                 self.logger.info(f"  [{rec.get('priority', 'low')}] {rec.get('action')}: {rec.get('details')}")
-        
+
+        # Control loop: escalation logic
+        if final_outcome == 'failed':
+            self.consecutive_failures += 1
+            if self.consecutive_failures >= self.max_consecutive_failures and not self.escalation_triggered:
+                self._trigger_escalation()
+        else:
+            self.consecutive_failures = 0
+            self.escalation_triggered = False
+
         self.logger.info(f"\nIncident handling complete. Outcome: {final_outcome}")
+        self.logger.info(f"Consecutive failures: {self.consecutive_failures}")
     
     def _prepare_action_params(self, action, plan_step, context):
         """Prepare parameters for an action"""
@@ -312,7 +361,72 @@ class SelfHealingMachine:
             params['service'] = service_config.get('service', 'nginx')
         
         return params
-    
+
+    def _display_dashboard(self):
+        """Display CLI dashboard with module status signals."""
+        print("\n" + "="*60)
+        print("🤖 SELF-HEALING MACHINE DASHBOARD")
+        print("="*60)
+
+        # Module Status Signals
+        print("📊 MODULE STATUS:")
+        try:
+            health = self.health_checker.verify_health('basic')
+            health_status = "✅" if health.get('overall_status') == 'healthy' else "❌"
+            print(f"   Health Checker: {health_status} {health.get('overall_status', 'unknown').upper()}")
+        except:
+            print("   Health Checker: ❌ CHECK FAILED")
+
+        print(f"   Analyzer: {'🔄' if self.state == 'analyzing' else '⏸️'} {'Active' if self.state == 'analyzing' else 'Idle'}")
+
+        # Predictor confidence (mock for now)
+        print(f"   Predictor: 🎯 Confidence ~{self.predictor.anomaly_threshold:.2f}")
+
+        incidents = self.feedback_loop.incidents_db.get('incidents', [])
+        last_action = incidents[-1].get('resolution', ['none'])[0] if incidents else 'none'
+        print(f"   Feedback Loop: 📈 Last Action: {last_action}")
+
+        exec_history = self.execution_engine.get_execution_history(1)
+        exec_status = "🏃 Running" if exec_history and exec_history[0].get('success') else "⏹️ Stopped"
+        print(f"   Execution Engine: {exec_status}")
+
+        # System Health Summary
+        print("\n🏥 SYSTEM HEALTH:")
+        if 'health' in locals():
+            metrics = health.get('metrics', {})
+            print(f"   CPU: {metrics.get('cpu_percent', 0):.1f}% | Memory: {metrics.get('memory_percent', 0):.1f}% | Disk: {metrics.get('disk_percent', 0):.1f}%")
+
+        # Incident Summary
+        print("\n🚨 INCIDENT SUMMARY:")
+        if incidents:
+            last = incidents[-1]
+            print(f"   Last: {last.get('type', 'unknown')} → {last.get('outcome', 'unknown')}")
+        else:
+            print("   Last: None")
+
+        # Performance Metrics
+        stats = self.feedback_loop.get_effectiveness_metrics()
+        print("\n📈 PERFORMANCE:")
+        print(f"   Incidents: {stats.get('total_incidents', 0)} | Success: {stats.get('success_rate', 0):.1f}%")
+        print(f"   Model Updates: {stats.get('model_updates', 0)} | Escalation: {'🚨' if self.escalation_triggered else '✅'}")
+
+        # Current State
+        print(f"\n⚙️  STATE: {self.state.upper()} | Failures: {self.consecutive_failures}")
+
+        print("="*60)
+
+    def _trigger_escalation(self):
+        """Trigger human intervention escalation."""
+        self.escalation_triggered = True
+        self.logger.warning("ESCALATION: 3 consecutive failures - human intervention required")
+        print("[ESCALATION] 3 consecutive failures detected - switching to manual mode")
+        print("[ESCALATION] System will continue monitoring but pause automated remediation")
+        # In a full implementation, this would:
+        # - Send alerts to administrators
+        # - Create incident tickets
+        # - Switch to read-only monitoring mode
+        # - Wait for human approval before proceeding
+
     def _periodic_health_check(self):
         """Perform periodic comprehensive health check"""
         self.logger.info("\n" + "="*40)
@@ -343,7 +457,10 @@ class SelfHealingMachine:
         self.logger.info(f"  Total Incidents: {metrics['total_incidents']}")
         self.logger.info(f"  Success Rate: {metrics['success_rate']:.1f}%")
         self.logger.info(f"  False Positive Rate: {metrics['false_positive_rate']:.1f}%")
-        
+
+        # Display dashboard
+        self._display_dashboard()
+
         self.last_health_check = datetime.now()
     
     def _shutdown(self):

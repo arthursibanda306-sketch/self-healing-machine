@@ -128,11 +128,28 @@ class FeedbackLoop:
         
         self.logger.info(f"Recorded incident #{incident['id']}: {incident_type}, outcome: {outcome}")
 
-        # Simple learning: record outcome to history
-        self.record_outcome(incident)
+        # Record timeline of incidents
+        self.record_incident_timeline(incident)
 
         # Check if we need to update models
         self._check_model_update()
+
+    def record_incident_timeline(self, incident):
+        """Record incident timeline with key metrics"""
+        timeline_entry = {
+            "timestamp": incident["timestamp"],
+            "metrics": incident["context"]["metrics"],
+            "predicted_risk": incident["analysis"]["severity"],
+            "action_taken": incident["resolution"],
+            "outcome": incident["outcome"]
+        }
+
+        # Append to incidents.json
+        try:
+            with open("incidents.json", "a") as f:
+                f.write(json.dumps(timeline_entry) + "\n")
+        except Exception as e:
+            self.logger.error(f"Failed to record incident timeline: {e}")
 
     def record_outcome(self, incident):
         """Simple learning: record incident outcome to history file"""
